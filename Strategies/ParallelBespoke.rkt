@@ -5,7 +5,8 @@
 (require "../src/Generation.rkt")
 
 (require (only-in rackcheck gen:natural))
-(require property-language)
+
+(require "../src/Runner.rkt")
 
 #| Validity Properties |#
 
