@@ -21,9 +21,17 @@ jobs:
           distribution: full
           variant: ${{ matrix.racket-variant }}
           version: ${{ matrix.racket-version }}
-      - name: Installing BST and its dependencies
-        run: raco pkg install --no-docs --auto --name BST
-      - name: Compiling BST and building its docs
-        run: raco setup --check-pkg-deps --unused-pkg-deps BST
-      - name: Testing BST
-        run: raco test -x -p BST
+      - name: Installing RBT and its dependencies
+        run: |
+          # property-language is not on the package catalog; install it
+          # from its repository, under the name the collection declares,
+          # before RBT so its requires resolve.  rackcheck-lib comes
+          # first because property-language compiles against it.
+          raco pkg install --no-docs --auto --skip-installed rackcheck-lib
+          raco pkg install --no-docs --auto --skip-installed --name property-language \
+            "https://github.com/alpaylan/proplang-racket.git#parallel-run-loop"
+          raco pkg install --no-docs --auto --name RBT
+      - name: Compiling RBT and building its docs
+        run: raco setup --check-pkg-deps --unused-pkg-deps RBT
+      - name: Testing RBT
+        run: raco test -x -p RBT

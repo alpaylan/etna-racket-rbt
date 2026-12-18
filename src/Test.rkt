@@ -3,7 +3,6 @@
 (require rackunit)
 (require "Impl.rkt")
 (require "Spec.rkt")
-(require data/maybe)
 
 ; isRBT Tests
 (check-equal? (isRBT (E)) (just #t))

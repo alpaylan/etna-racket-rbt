@@ -1,5 +1,5 @@
 #lang scribble/manual
-@require[@for-label[BST
+@require[@for-label[RBT
                     racket/base]]
 
 @title{RBT}
