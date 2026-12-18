@@ -74,7 +74,7 @@
 
 (define/contract (isRBT t)
   (-> tree? maybe?)
-  (just (and (is-BST t) (consistentBlackHeight t) (noRedRed t)))
+  (just (and (is-BST t) (consistentBlackHeight t) (noRedRed t) (blackRoot t)))
   )
 
 (define (to-list t)
